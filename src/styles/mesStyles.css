@@ -1,0 +1,1248 @@
+/* ===== RESET GLOBAL ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden; /* supprime tout scroll horizontal */
+}
+
+/* ===== LAYOUT GLOBAL ===== */
+.home-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  color: #333;
+  width: 100vw;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: linear-gradient(
+    90deg,
+    #a8dadc,
+    #f1faee
+  ); /* bleu pastel vers blanc/vert très clair */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.home-logo {
+  height: 50px;
+  margin-right: 15px;
+}
+
+.platform-name {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 1.8rem;
+  color: #fff;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.home-nav {
+  display: flex;
+  flex-direction: row; /* éléments sur une seule ligne */
+  align-items: center; /* aligne verticalement */
+  gap: 20px; /* espace entre liens et zone de recherche */
+}
+
+.home-nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.home-nav a:hover {
+  color: #ffd700;
+  transform: scale(1.05);
+}
+
+@keyframes rotateLogo {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.home-nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+}
+
+.home-nav a:hover {
+  color: #2ecc71;
+}
+
+/* ===== HERO SECTION ===== */
+.hero-section {
+  position: relative;
+  height: calc(100vh - 80px - 60px); /* header + footer */
+  width: 100vw;
+  overflow: hidden; /* empêche débordement horizontal */
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  padding: 0 20px;
+  animation: fadeIn 2s ease;
+}
+
+.hero-overlay h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.hero-overlay p {
+  font-size: 1.4rem;
+  margin-bottom: 30px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== BUTTONS ===== */
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 15px 35px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background: #2ecc71;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #27ae60;
+}
+
+.btn-secondary {
+  background: white;
+  color: #2ecc71;
+  border: 2px solid #2ecc71;
+}
+
+.btn-secondary:hover {
+  background: #2ecc71;
+  color: white;
+}
+
+/* ===== SERVICES ===== */
+.services {
+  padding: 60px 50px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f0fdf4, #ffffff);
+}
+
+/* Cercles */
+/* ===== SERVICES BACKGROUND ANIMÉ ===== */
+.services {
+  padding: 60px 50px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff, #ffffff);
+}
+
+/* Cercles animés */
+.services .bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(22, 163, 74, 0.15);
+  filter: blur(5px);
+  animation: floatCircle 18s infinite ease-in-out;
+  z-index: 0;
+}
+
+/* Variantes */
+.services .circle1 {
+  width: 260px;
+  height: 260px;
+  top: -80px;
+  left: -80px;
+  animation-duration: 22s;
+}
+
+.services .circle2 {
+  width: 180px;
+  height: 180px;
+  bottom: 40px;
+  left: 15%;
+  animation-duration: 18s;
+}
+
+.services .circle3 {
+  width: 320px;
+  height: 320px;
+  top: 30%;
+  right: -120px;
+  animation-duration: 25s;
+}
+
+/* Animation douce */
+@keyframes floatCircle {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-40px) translateX(30px);
+  }
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+}
+
+/* Toujours au-dessus */
+.services > *:not(.bg-circle) {
+  position: relative;
+  z-index: 1;
+}
+
+.services h2 {
+  font-size: 2.2rem;
+  color: #1d3557; /* bleu foncé doux */
+  margin-bottom: 40px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.services-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* =======================
+   SERVICE CARDS MODERN
+======================= */
+.service-card {
+  background: linear-gradient(145deg, #d0fbdc, #e0f7fa);
+  padding: 25px 20px;
+  border-radius: 25px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+  flex: 1 1 250px;
+  max-width: 300px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glow animé au hover */
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.3) 0%,
+    transparent 70%
+  );
+  transform: scale(0);
+  transition: transform 0.5s ease;
+  border-radius: 50%;
+}
+
+.service-card:hover::before {
+  transform: scale(1);
+}
+
+/* Animation et hover de la carte */
+.service-card:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Titres */
+.service-card h3 {
+  font-size: 1.5rem;
+  color: #1d3557;
+  margin-bottom: 12px;
+  transition: color 0.3s ease;
+}
+
+.service-card:hover h3 {
+  color: #16a34a;
+}
+
+/* Texte */
+.service-card p {
+  font-size: 1rem;
+  color: #457b9d;
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+.service-card:hover p {
+  color: #1d3557;
+}
+
+/* Icône ou image avec animation flottante */
+.service-card img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 15px;
+  animation: float 3s ease-in-out infinite;
+  transition: transform 0.4s ease;
+}
+
+.service-card:hover img {
+  transform: rotate(10deg) scale(1.1);
+}
+
+/* Animation flottante continue */
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* ===== FOOTER ===== */
+
+/* ===== CONNEXION PAGE ===== */
+.connexion-page {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+.top-header {
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.top-logo {
+  height: 45px;
+  margin-right: 40px;
+}
+
+.top-nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+}
+
+.top-nav a.active,
+.top-nav a:hover {
+  color: #2ecc71;
+}
+
+/* ===== BANNER IMAGE ===== */
+.banner {
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+}
+
+/* ===== FORMULAIRE ===== */
+.form-container {
+  width: 100%;
+  max-width: 450px;
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  margin-top: -60px; /* pour superposer légèrement le formulaire sur le banner */
+  z-index: 5;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.form-row label {
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.form-row input {
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+/* ===== LINKS ===== */
+.form-links {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.form-links a {
+  text-decoration: none;
+  color: #2ecc71;
+  font-weight: 500;
+}
+
+.inscription {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.inscription span {
+  font-weight: 500;
+}
+
+.inscription a {
+  text-decoration: none;
+  color: #2ecc71;
+  font-weight: 500;
+}
+
+/* ===== BOUTONS ===== */
+.form-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.btn-green {
+  padding: 12px 30px;
+  background: #2ecc71;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-green:hover {
+  background: #27ae60;
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 500px) {
+  .form-container {
+    margin-top: -40px;
+    padding: 30px 20px;
+  }
+  .form-links,
+  .inscription {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* ===== PATIENT FORM ===== */
+/* =========================
+   CONTAINER PRINCIPAL
+========================= */
+/* ===== CONTAINER GLOBAL ===== */
+.container {
+  padding: 40px 15px;
+}
+
+/* ===== CARTE PRINCIPALE ===== */
+.row.w-100 {
+  max-width: 1100px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.row.w-100:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== ZONE PHOTO À GAUCHE ===== */
+.col-md-4.bg-primary {
+  background: linear-gradient(135deg, #a5c6f8, #4facfe);
+  text-align: center;
+}
+
+.col-md-4.bg-primary img {
+  transition: transform 0.3s ease;
+}
+
+.col-md-4.bg-primary img:hover {
+  transform: scale(1.05);
+}
+
+.col-md-4.bg-primary i {
+  opacity: 0.9;
+}
+
+.col-md-4.bg-primary p {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* ===== TITRE ===== */
+h2 {
+  font-weight: 600;
+}
+
+/* ===== LABELS ===== */
+label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+/* ===== INPUTS & SELECTS ===== */
+.form-control,
+.form-select {
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid #ced4da;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.25);
+}
+
+/* ===== INPUT FILE ===== */
+input[type="file"] {
+  cursor: pointer;
+}
+
+/* ===== BOUTONS ===== */
+.btn-lg {
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-success {
+  background-color: #2ecc71;
+  border: none;
+}
+
+.btn-success:hover {
+  background-color: #27ae60;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  border: none;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+  transform: translateY(-2px);
+}
+
+/* ===== ESPACEMENT MOBILE ===== */
+@media (max-width: 768px) {
+  .col-md-4.bg-primary {
+    padding: 30px 15px;
+  }
+
+  .btn-lg {
+    width: 100%;
+  }
+
+  .d-flex.justify-content-center.gap-3 {
+    flex-direction: column;
+  }
+}
+
+/* ===== LOGIN ZONE ===== */
+.login-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  width: 100%;
+  max-width: 1000px;
+  margin: -80px auto 0;
+  padding: 20px;
+  z-index: 5;
+  transform: translateX(-80px) translateY(0px);
+}
+
+/* ===== MASCOTTE ===== */
+.dentist-wrapper {
+  width: 220px;
+  position: relative;
+  opacity: 0;
+  transform: translateX(-40px) scale(0.9);
+  animation: dentistEnter 0.8s ease-out forwards;
+}
+
+.dentist-img {
+  width: 100%;
+  height: auto;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ===== BULLE ===== */
+.speech-bubble {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #2ecc71;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  animation: bubblePop 0.5s ease-out 1s forwards;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes dentistEnter {
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  92%,
+  94% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes bubblePop {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .login-zone {
+    flex-direction: column;
+    margin-top: -40px;
+  }
+
+  .dentist-wrapper {
+    width: 160px;
+    order: -1;
+  }
+}
+/* =======================
+   FOOTER
+======================= */
+.footer {
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #a8dadc,
+    #f1faee
+  ); /* bleu pastel vers blanc/vert très clair */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+
+  color: white;
+  padding: 30px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Contenu principal */
+.footer-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideUp 1s ease-out;
+}
+
+.footer-icon {
+  font-size: 1.4rem;
+  animation: pulse 2s infinite;
+}
+
+.animated-email {
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s, color 0.3s;
+}
+
+/* Hover sur email */
+.animated-email:hover {
+  transform: scale(1.1);
+  color: #ecf0f1;
+}
+
+/* Ligne décorative */
+.footer-line {
+  width: 60px;
+  height: 3px;
+  background: white;
+  border-radius: 2px;
+  animation: lineGrow 1s ease-out;
+}
+
+/* Copyright */
+.footer-copy {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* =======================
+   ANIMATIONS
+======================= */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes lineGrow {
+  from {
+    width: 0;
+  }
+  to {
+    width: 60px;
+  }
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+@media (max-width: 500px) {
+  .animated-email {
+    font-size: 1rem;
+  }
+
+  .footer-copy {
+    text-align: center;
+  }
+}
+.search-container {
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  padding: 5px 10px;
+  border-radius: 20px 0 0 20px;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  width: 150px;
+  transition: width 0.3s ease;
+}
+
+.search-input:focus {
+  width: 220px;
+}
+
+.search-btn {
+  padding: 5px 10px;
+  border: none;
+  background-color: #c5dbe2;
+  color: #fff;
+  border-radius: 0 20px 20px 0;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.search-btn:hover {
+  background-color: #1d3557;
+}
+/* ===============================
+   SERVICE MEDICAL HERO ANIME
+================================*/
+
+/* Container général */
+/* Form wrapper */
+.form-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: 150px; /* augmente pour laisser espace sous le header */
+  flex-wrap: wrap; /* pour que le formulaire reste centré sur petit écran */
+  z-index: 2; /* s'assure que le formulaire est au-dessus des mascottes */
+}
+
+/* Form container */
+.form-container {
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 3rem 2rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 700px;
+  width: 90%;
+  z-index: 2; /* au-dessus des mascottes */
+}
+
+.form-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Hero phrase */
+.service-title {
+  font-family: "Nunito", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-align: center;
+  max-width: 900px;
+  margin: 30px auto 50px;
+  background: linear-gradient(90deg, #11998e, #38ef7d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeSlide 1.2s ease-out;
+  line-height: 1.3;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mascottes adaptatives */
+.mascotte-left,
+.mascotte-right {
+  position: absolute;
+  bottom: 5%;
+  width: 15%; /* proportionnel à la largeur de la page */
+  max-width: 200px;
+  min-width: 120px;
+  z-index: 1;
+  animation: float 3s ease-in-out infinite;
+}
+
+.mascotte-left {
+  left: 5%;
+}
+
+.mascotte-right {
+  right: 5%;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Responsive pour écrans petits */
+@media (max-width: 768px) {
+  .mascotte-left,
+  .mascotte-right {
+    width: 25%;
+    bottom: 2%;
+  }
+  .form-container {
+    padding: 2rem 1.5rem;
+  }
+  .service-title {
+    font-size: 1.8rem;
+    margin: 20px auto 40px;
+  }
+}
+
+/* =======================
+   TESTIMONIALS SECTION
+======================= */
+.testimonials-section {
+  position: relative;
+  width: 100%;
+  min-height: 500px; /* hauteur minimale ajustable */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* titre en haut */
+  padding: 60px 20px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+/* Overlay semi-transparent */
+.testimonials-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35); /* semi-transparent noir */
+  z-index: 0; /* derrière le contenu */
+}
+
+/* Wrapper des cartes */
+.testimonials-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: center; /* centre les cartes horizontalement */
+  position: relative;
+  z-index: 10; /* au-dessus de l'overlay */
+}
+
+/* Container horizontal des cartes */
+.testimonials-cards {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+  transition: transform 0.5s ease-in-out;
+  -ms-overflow-style: none; /* IE/Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.testimonials-cards::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+/* Cartes individuelles */
+.testimonials-cards > div {
+  flex-shrink: 0;
+  background: linear-gradient(145deg, #ffffff, #f0fdf4);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(145, 140, 140, 0.903);
+  padding: 24px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+}
+
+.testimonials-cards > div:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* Image de l'auteur */
+.testimonials-cards img {
+  border-radius: 50%;
+  border: 2px solid #d1fae5;
+  transition: transform 0.3s ease;
+}
+
+.testimonials-cards img:hover {
+  transform: scale(1.1);
+}
+
+/* Texte et auteur */
+.testimonials-cards p {
+  font-size: 0.95rem;
+  color: #374151;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.testimonials-cards span {
+  font-weight: 600;
+  color: #16a34a;
+}
+
+/* Boutons de navigation */
+.carousel-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 50%;
+  padding: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  z-index: 20; /* au-dessus des cartes */
+}
+
+.carousel-button:hover {
+  background-color: #22c55e;
+  color: white;
+}
+
+.carousel-button.left {
+  left: 10px;
+}
+
+.carousel-button.right {
+  right: 10px;
+}
+.testimonials-title {
+  font-size: 2.2rem;
+  color: #1d3557; /* bleu foncé doux */
+  margin-bottom: 40px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+}
+/* ===== GLOBAL ===== */
+
+/* ===== FORM CONTAINER ===== */
+.rendezvous-form {
+  max-width: 520px;
+  margin: 60px auto;
+  padding: 35px 40px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(0, 123, 255, 0.15);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* ===== TITLE ===== */
+.rendezvous-form h2 {
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 25px;
+  color: #0077cc;
+  font-weight: 600;
+}
+
+/* ===== FORM GROUP ===== */
+.rendezvous-form > div {
+  margin-bottom: 18px;
+}
+
+/* ===== LABEL ===== */
+.rendezvous-form label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+/* ===== INPUTS ===== */
+.rendezvous-form input[type="text"],
+.rendezvous-form input[type="date"],
+.rendezvous-form input[type="time"],
+.rendezvous-form select,
+.rendezvous-form textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid #dce4ec;
+  font-size: 14px;
+  transition: all 0.25s ease;
+}
+
+/* ===== FOCUS ===== */
+.rendezvous-form input:focus,
+.rendezvous-form select:focus,
+.rendezvous-form textarea:focus {
+  outline: none;
+  border-color: #0077cc;
+  box-shadow: 0 0 0 3px rgba(0, 119, 204, 0.15);
+}
+
+/* ===== TEXTAREA ===== */
+.rendezvous-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* ===== RADIO BUTTONS ===== */
+.rendezvous-form input[type="radio"] {
+  margin-right: 6px;
+}
+
+.rendezvous-form label input[type="radio"] {
+  display: inline-block;
+  margin-right: 4px;
+}
+
+/* ===== BUTTONS ===== */
+.rendezvous-form button {
+  width: 48%;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ===== SAVE BUTTON ===== */
+.btn-save {
+  background: linear-gradient(135deg, #00a8ff, #0077cc);
+  color: #ffffff;
+}
+
+.btn-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 119, 204, 0.4);
+}
+
+/* ===== CANCEL BUTTON ===== */
+.btn-cancel {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.btn-cancel:hover {
+  background: #e2e8f0;
+}
+
+/* ===== BUTTON GROUP ===== */
+.rendezvous-form > div:last-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .rendezvous-form {
+    padding: 25px 20px;
+    margin: 30px 15px;
+  }
+
+  .rendezvous-form button {
+    width: 100%;
+  }
+
+  .rendezvous-form > div:last-child {
+    flex-direction: column;
+  }
+}
